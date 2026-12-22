@@ -7,15 +7,15 @@ Double-click `output/dashboard.html` (any current browser; no install, server or
 Choose a Month and Region; **Reset filters** returns to all data. **Load another CSV** tests a different file with the same eight columns.
 
 ## Files
-| Path | What it is |
+ What it is |
 |---|---|
-| `input/` | Supplied data, data dictionary and the two supplied validation templates (unchanged copies) |
-| `src/template.html`, `src/build.py` | Dashboard source; the build embeds the raw CSV |
-| `src/validate.py` | Independent pandas recalculation, browser tests, evidence files |
-| `output/dashboard.html` | The dashboard |
-| `output/clean_orders.csv` | The 500 orders after de-duplication and category clean-up |
-| `output/data_exceptions.csv` | Each duplicate, blank price and invalid date, with line number |
-| `evidence/` | `validation-results.csv`, `dashboard-validation.xlsx`, `test-log.txt`, screenshots, test input files |
+ Supplied data, data dictionary and the two supplied validation templates (unchanged copies) |
+ Dashboard source; the build embeds the raw CSV |
+ Independent pandas recalculation, browser tests, evidence files |
+ The dashboard 
+ The 500 orders after de-duplication and category clean-up |
+ Each duplicate, blank price and invalid date, with line number |
+ screenshots, test input files |
 
 ## Power BI version
 `Retail_profitability_dashbord.pbix` (Power BI Desktop) uses the same cleaning steps and KPI definitions, with a `Sales` table of 500 orders.
