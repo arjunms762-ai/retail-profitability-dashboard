@@ -8,7 +8,6 @@ Choose a Month and Region; **Reset filters** returns to all data. **Load another
 
 ## Files
  What it is |
-|---|---|
  Supplied data, data dictionary and the two supplied validation templates (unchanged copies) |
  Dashboard source; the build embeds the raw CSV |
  Independent pandas recalculation, browser tests, evidence files |
