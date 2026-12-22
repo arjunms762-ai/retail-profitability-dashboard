@@ -1,0 +1,9 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: every month x region filter combination,"35 of 35 match pandas; all-data net sales 716540.00, gross profit 251428.17","35 of 35 match; net sales 716540.00, gross profit 251428.17",PASS,dashboard-validation.xlsx (All combinations); screenshots/01-all-data.png
+T02,Missing or empty: empty input (header only),"No-data message; KPI shows —, not zero","""No data: the file has no usable rows.""; net sales —",PASS,fixtures/empty.csv; screenshots/03-empty-input.png
+T03,"Constraint violations: negative quantity, returned=2, unknown region, conflicting IDs","5 rows rejected with reasons; {'net': 200.0, 'gp': 80.0, 'margin': 40.0, 'rate': 50.0, 'orders': 2}","7 rows read · 0 identical duplicates removed · 5 rejected · 2 orders kept · 0 without unit price · 0 with invalid date; {'net': 200.0, 'gp': 80.0, 'margin': 40.0, 'rate': 50.0, 'orders': 2}",PASS,fixtures/constraint-violations.csv; screenshots/04-constraint-violations.png
+T04,Filtered view: March 2026 + North,"{'net': 57480.0, 'gp': 18981.36, 'margin': 33.02, 'rate': 5.88, 'orders': 34}","{'net': 57480.0, 'gp': 18981.36, 'margin': 33.02, 'rate': 5.88, 'orders': 34}",PASS,screenshots/02-filtered-mar-north.png
+T05,Reset filters after a filtered view,All / All and all-data totals,"All / All, net sales 716540.00",PASS,test-log.txt
+T06,Missing required columns,File refused; missing columns named,"Cannot load this file. Missing columns: category, quantity, unit_price, unit_cost, returned",PASS,fixtures/missing-column.csv
+T07,No-data filter state (region with no rows in loaded file),"""No orders match"" message",No orders match these filters. Choose Reset filters.,PASS,fixtures/constraint-violations.csv
+T08,Narrow (390 px) screen,No sideways page scrolling,page width 390px,PASS,test-log.txt
